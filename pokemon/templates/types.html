@@ -1,0 +1,16 @@
+<body>
+<h1>Pokémon tipo {{ type }}</h1>
+
+{% for pokemon in pokemons %}
+
+<div>
+    <h3>{{ pokemon.name }}</h3>
+    <img src="{{ pokemon.image }}" width="120">
+
+    <a href="{% url 'poke_detail' pokemon.id %}">
+        <button>Ver Pokémon</button>
+    </a>
+</div>
+
+{% endfor %}
+</body>
