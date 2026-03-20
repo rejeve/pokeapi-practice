@@ -1,0 +1,35 @@
+<body>
+    <a href={% url 'poke_detail' pokemon.id %}>Ir a vista basada en funcion</a>
+    <br><br>
+<a href="{% url 'pokelist_class' %}">
+    <button>Volver a Lista de Pokemon</button>
+</a>
+
+<h1>{{ pokemon.name }}</h1>
+
+<img src="{{ pokemon.image }}" width="150">
+
+<h3>Detalles</h3>
+
+<p>Altura: {{ pokemon.height }}</p>
+<p>Peso: {{ pokemon.weight }}</p>
+
+<h3>Tipos:</h3>
+<ul>
+    {% for type in pokemon.types %}
+        <li><a href="{% url 'types_class' type %}">{{ type }}</li></a>
+    {% endfor %}
+</ul>
+<h3>Habilidades:</h3>
+<ul>
+    {% for a in pokemon.abilities %}
+        <li>{{ a }}</li>
+    {% endfor %}
+</ul>
+<h3>Movimientos:</h3>
+<ul>
+    {% for move in pokemon.moves %}
+        <li>{{ move }}</li>
+    {% endfor %}
+</ul>
+</body>

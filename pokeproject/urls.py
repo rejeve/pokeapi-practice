@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.conf import settings
 from django.urls import path, include
 from pokemon import views
+from pokemon.views import PokeListView, TypesListView
 
 
 urlpatterns = [
@@ -25,6 +26,10 @@ urlpatterns = [
     path('pokemon/', include('pokemon.urls')),
     path('type/<str:type>/', views.pokemon_types, name='pokemon_types'),
     path('admin/', admin.site.urls),
+
+    # Vistas basadas en clase
+    path('pokemon-class/', PokeListView.as_view(), name='pokelist_class'),
+    path('type-class/<str:type>/', TypesListView.as_view(), name='types_class'),
 ]
 
 if settings.DEBUG:

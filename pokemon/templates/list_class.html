@@ -1,0 +1,16 @@
+<body>
+    <a href="/">Ir a vista basada en funcion</a>
+
+    <h1>Lista de Pokemon</h1>
+    <div>
+    {% for pokemon in pokemons %}
+    
+        <div>
+            <h3>{{ pokemon.name}}</h3>
+            <img src="{{ pokemon.image }}" alt="" width="150">
+            <a href="{% url 'pokedetail_clase' pokemon.id %}"><button>Ver pokémon</button></a>
+        </div>
+    {% endfor%}
+
+    </div>
+</body>
